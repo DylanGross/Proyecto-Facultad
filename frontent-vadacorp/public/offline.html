@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sin conexión — VadaCorp</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100dvh;
+      background: #171717;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 2rem;
+      text-align: center;
+    }
+    img { width: 96px; height: 96px; border-radius: 50%; }
+    h1 { font-size: 1.25rem; font-weight: 600; }
+    p { color: #a3a3a3; font-size: 0.95rem; line-height: 1.5; }
+    button {
+      margin-top: 0.5rem;
+      padding: 0.6rem 1.5rem;
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <img src="/archivos/logo.png" alt="VadaCorp" />
+  <h1>Sin conexión a internet</h1>
+  <p>Revisá tu conexión e intentá de nuevo.</p>
+  <button onclick="location.reload()">Reintentar</button>
+</body>
+</html>

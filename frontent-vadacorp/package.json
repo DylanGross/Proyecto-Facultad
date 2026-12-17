@@ -1,0 +1,50 @@
+{
+  "name": "frontent-vadacorp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/update-sw-cache.js && next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@fullcalendar/core": "^6.1.19",
+    "@fullcalendar/daygrid": "^6.1.19",
+    "@fullcalendar/interaction": "^6.1.19",
+    "@fullcalendar/react": "^6.1.19",
+    "@fullcalendar/timegrid": "^6.1.19",
+    "@mapbox/mapbox-gl-geocoder": "^5.1.2",
+    "@tailwindcss/oxide": "^4.1.17",
+    "@tanstack/react-query": "^5.90.19",
+    "autoprefixer": "^10.4.21",
+    "date-fns": "^4.1.0",
+    "framer-motion": "^12.23.12",
+    "jwt-decode": "^4.0.0",
+    "ldrs": "^1.1.9",
+    "lightningcss": "^1.30.2",
+    "lucide-react": "^1.17.0",
+    "mapbox-gl": "^3.16.0",
+    "next": "^15.4.6",
+    "postcss": "^8.5.6",
+    "react": "^19.1.1",
+    "react-datepicker": "^8.8.0",
+    "react-dom": "^19.1.1",
+    "react-hot-toast": "^2.6.0",
+    "react-icons": "^5.5.0",
+    "recharts": "^3.9.2",
+    "zustand": "^5.0.11"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/mapbox__mapbox-gl-geocoder": "^5.1.0",
+    "@types/node": "^20.19.10",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "eslint": "^9",
+    "eslint-config-next": "15.4.6",
+    "tailwindcss": "^4.1.15",
+    "typescript": "^5.9.2"
+  }
+}
