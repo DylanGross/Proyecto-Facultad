@@ -1,7 +1,10 @@
 import React, { useState } from "react";
 
 
-const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+// [DEMO TEMPORAL] No consumir tokens del entorno durante la presentación demo.
+const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_DEMO_MODE === 'false'
+    ? process.env.NEXT_PUBLIC_MAPBOX_TOKEN
+    : undefined;
 
 type Props = {
     value: string;
@@ -62,7 +65,14 @@ export default function AutoCompleteInput({
         }
 
         if (!MAPBOX_TOKEN) {
-            setSuggestions([]);
+            // [DEMO TEMPORAL] Sugerencias locales para no depender de Mapbox durante la demo.
+            const opciones = tipo === "region"
+                ? ["Santa Fe", "Entre Ríos", "Buenos Aires"]
+                : ["Rosario", "Funes", "Santa Fe", "Paraná"];
+            const filtradas = opciones.filter((opcion) =>
+                opcion.toLowerCase().includes(val.toLowerCase())
+            );
+            setSuggestions(filtradas.map((text, index) => ({ id: `demo-${index}`, text })));
             return;
         }
         

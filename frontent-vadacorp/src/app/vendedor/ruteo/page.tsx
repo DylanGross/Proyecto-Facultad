@@ -19,7 +19,10 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import { set } from 'date-fns';
 import toast from 'react-hot-toast';
 
-const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+// [DEMO TEMPORAL] No consumir tokens del entorno durante la presentación demo.
+const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_DEMO_MODE === 'false'
+    ? process.env.NEXT_PUBLIC_MAPBOX_TOKEN
+    : undefined;
 
 
 export default function Ruteo() {
@@ -126,6 +129,27 @@ export default function Ruteo() {
 
         if (visitasConCoordenadas.length < 1) {
             alert('Necesitas al menos 1 visita con ubicación para optimizar la ruta');
+            return;
+        }
+
+        if (!MAPBOX_TOKEN) {
+            // [DEMO TEMPORAL] Simular la optimización con las coordenadas de las visitas, sin llamar a Mapbox.
+            const coordinates = visitasConCoordenadas.map((visita) => [
+                visita.cliente!.longitud!,
+                visita.cliente!.latitud!,
+            ]);
+            const routeCoordinates = coordinates.length > 1
+                ? [...coordinates, coordinates[0]]
+                : coordinates;
+            setRutaOptimizada({
+                distance: visitasConCoordenadas.length * 1400,
+                duration: visitasConCoordenadas.length * 300,
+                geometry: { type: 'LineString', coordinates: routeCoordinates },
+            });
+            setOrdenOptimizado(ubicacionUsuario
+                ? [0, ...visitas.map((_, index) => index + 1)]
+                : visitas.map((_, index) => index));
+            toast.success('Ruta de demostración preparada');
             return;
         }
 
@@ -458,7 +482,14 @@ export default function Ruteo() {
             <div className='flex flex-col md:flex-row justify-center rounded-lg w-full max-w-[95vw] md:max-w-5xl bg-white shadow-2xl p-2 md:p-4 gap-4'>
                 
                 {/* Mapa */}
-                <div ref={mapContainer} className='w-full md:w-[750px] h-[300px] md:h-[555px] rounded-lg focus:outline-none' />
+                {MAPBOX_TOKEN ? (
+                    <div ref={mapContainer} className='w-full md:w-[750px] h-[300px] md:h-[555px] rounded-lg focus:outline-none' />
+                ) : (
+                    <div className='w-full md:w-[750px] h-[300px] md:h-[555px] rounded-lg bg-neutral-100 border border-neutral-300 flex items-center justify-center text-neutral-600 text-sm'>
+                        {/* [DEMO TEMPORAL] Mantiene el espacio del mapa cuando falta un token propio. */}
+                        Mapa de demostración: ubicaciones de ejemplo
+                    </div>
+                )}
                 
                 {/* Lista de visitas - a la derecha en desktop, abajo en mobile */}
                 <div className='flex flex-col justify-start items-center w-full md:w-[300px] bg-neutral-800 rounded-lg shadow p-3 md:p-5 max-h-[250px] md:max-h-none overflow-y-auto'>

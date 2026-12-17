@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { handleDemoRequest } from '@/demo/mockApi';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
-if (!API_URL) {
-  throw new Error('NEXT_PUBLIC_API_URL environment variable is not defined');
-}
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+// [DEMO TEMPORAL] El proxy usa mocks de forma predeterminada; DEMO_MODE=false habilita el backend real.
+const DEMO_MODE = process.env.DEMO_MODE !== 'false';
 
 export async function GET(
   request: NextRequest,
@@ -47,6 +46,10 @@ export async function PATCH(
 }
 
 async function handleRequest(request: NextRequest, pathSegments: string[]) {
+  if (DEMO_MODE) return handleDemoRequest(request, pathSegments);
+
+  const demoFallbackRequest = new NextRequest(request.clone());
+
   try {
     // Construir la ruta del backend a partir de los segmentos de la ruta dinámica
     const backendPath = '/' + pathSegments.join('/');
@@ -105,6 +108,8 @@ async function handleRequest(request: NextRequest, pathSegments: string[]) {
     }
 
     const response = await fetch(backendUrl, fetchOptions);
+    // [DEMO TEMPORAL] Permitir navegación de muestra si el backend real no está disponible.
+    if (response.status >= 500) return handleDemoRequest(demoFallbackRequest, pathSegments);
     
     // Crear una nueva respuesta para el cliente
     const responseHeaders = new Headers();
@@ -149,10 +154,7 @@ async function handleRequest(request: NextRequest, pathSegments: string[]) {
     
   } catch (error) {
     console.error('Proxy error:', error);
-    
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 }
-    );
+    // [DEMO TEMPORAL] Recuperar las vistas con datos locales ante errores de conexión.
+    return handleDemoRequest(demoFallbackRequest, pathSegments);
   }
 }
